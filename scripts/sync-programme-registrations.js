@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 // MongoDB connection
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://hayzedboy20_db_user:bridge20@potter-house.eme5gg0.mongodb.net/?appName=potter-house';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Programme Schema
 const programmeSchema = new mongoose.Schema({

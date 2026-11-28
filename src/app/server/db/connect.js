@@ -1,10 +1,5 @@
 import mongoose from 'mongoose';
 
-const MONGODB_URI = process.env.MONGODB_URI;
-
-if (!MONGODB_URI) {
-  throw new Error('Please add your MongoDB URI to .env.local');
-}
 
 /**
  * Global MongoDB connection cache
@@ -17,6 +12,11 @@ if (!cached) {
 }
 
 export const connectDB = async () => {
+  const MONGODB_URI = process.env.MONGODB_URI;
+  if (!MONGODB_URI) {
+    throw new Error('MONGODB_URI is not set. Add it to .env.local (local) or Vercel Environment Variables (production).');
+  }
+
   // Return existing connection if already connected
   if (cached.conn) {
     console.log('✅ Using cached MongoDB connection');
